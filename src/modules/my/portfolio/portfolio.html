@@ -7,6 +7,48 @@
             <div class="blob blob-3"></div>
             <div class="grid-overlay"></div>
 
+            <div class="planet" aria-hidden="true"><span class="planet-ring"></span></div>
+
+            <div class="rocket" aria-hidden="true">
+                <svg class="rocket-svg" viewBox="0 0 60 120">
+                    <g class="flame">
+                        <path d="M22 88 Q30 122 38 88 Z" fill="#f97316"></path>
+                        <path d="M26 88 Q30 108 34 88 Z" fill="#fde68a"></path>
+                    </g>
+                    <path d="M18 62 L4 88 L18 84 Z" fill="#ec4899"></path>
+                    <path d="M42 62 L56 88 L42 84 Z" fill="#ec4899"></path>
+                    <path d="M30 4 C46 18 46 60 42 88 L18 88 C14 60 14 18 30 4 Z" fill="#f1f5ff"></path>
+                    <path d="M30 4 C36 10 39 16 40 22 L20 22 C21 16 24 10 30 4 Z" fill="#ec4899"></path>
+                    <circle cx="30" cy="42" r="8" fill="#1b96ff" stroke="#0b1b44" stroke-width="3"></circle>
+                </svg>
+            </div>
+
+            <div class="astronaut" aria-hidden="true">
+                <svg class="astronaut-svg" viewBox="0 0 120 150">
+                    <rect x="26" y="58" width="68" height="54" rx="14" fill="#c7d2e8"></rect>
+                    <rect x="38" y="100" width="18" height="34" rx="9" fill="#f1f5ff"></rect>
+                    <rect x="64" y="100" width="18" height="34" rx="9" fill="#f1f5ff"></rect>
+                    <rect x="35" y="126" width="23" height="12" rx="6" fill="#8b5cf6"></rect>
+                    <rect x="62" y="126" width="23" height="12" rx="6" fill="#8b5cf6"></rect>
+                    <rect x="32" y="64" width="56" height="48" rx="20" fill="#ffffff"></rect>
+                    <rect x="49" y="78" width="22" height="13" rx="4" fill="#0176d3"></rect>
+                    <circle cx="55" cy="84.5" r="2.5" fill="#22d3ee"></circle>
+                    <circle cx="65" cy="84.5" r="2.5" fill="#ec4899"></circle>
+                    <rect x="80" y="70" width="28" height="14" rx="7" fill="#f1f5ff"></rect>
+                    <circle cx="108" cy="77" r="8" fill="#1b96ff"></circle>
+                    <g class="wave-arm">
+                        <rect x="12" y="66" width="28" height="14" rx="7" fill="#f1f5ff"></rect>
+                        <circle cx="12" cy="73" r="8" fill="#1b96ff"></circle>
+                    </g>
+                    <circle cx="60" cy="40" r="32" fill="#ffffff"></circle>
+                    <ellipse cx="60" cy="42" rx="23" ry="19" fill="#0b1b44"></ellipse>
+                    <ellipse cx="51" cy="35" rx="7" ry="4.5" fill="#ffffff" opacity="0.55" transform="rotate(-25 51 35)"></ellipse>
+                    <ellipse cx="70" cy="49" rx="4" ry="2.5" fill="#22d3ee" opacity="0.6"></ellipse>
+                    <line x1="60" y1="8" x2="60" y2="2" stroke="#c7d2e8" stroke-width="3"></line>
+                    <circle cx="60" cy="3" r="3" fill="#ec4899"></circle>
+                </svg>
+            </div>
+
             <nav class="nav">
                 <div class="brand"><span class="brand-dot"></span>{firstName}</div>
                 <ul class="nav-links">
@@ -210,5 +252,24 @@
                 © {currentYear} {fullName} · Built with Lightning Web Components
             </footer>
         </section>
+
+        <!-- Background space layer: stars, shooting stars and drifting clouds -->
+        <div class="space" aria-hidden="true">
+            <template for:each={stars} for:item="star">
+                <span key={star.id} class="star" style={star.style}></span>
+            </template>
+            <span class="shooting-star shooting-star-1"></span>
+            <span class="shooting-star shooting-star-2"></span>
+            <span class="shooting-star shooting-star-3"></span>
+            <template for:each={clouds} for:item="cloud">
+                <svg key={cloud.id} class="cloud" style={cloud.style} viewBox="0 0 200 100">
+                    <circle cx="55" cy="62" r="30"></circle>
+                    <circle cx="95" cy="48" r="40"></circle>
+                    <circle cx="140" cy="58" r="32"></circle>
+                    <circle cx="168" cy="72" r="22"></circle>
+                    <rect x="30" y="64" width="150" height="30" rx="15"></rect>
+                </svg>
+            </template>
+        </div>
     </div>
 </template>

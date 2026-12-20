@@ -171,6 +171,48 @@ const BRIDGE_POINTS = [
     'I focus on adoption and outcomes, not just features.'
 ];
 
+const STAR_COUNT = 220;
+
+// top/width/duration in %, px and seconds; negative delays start clouds mid-flight.
+const CLOUDS = [
+    { top: 7, width: 220, duration: 70, delay: -10, opacity: 0.1 },
+    { top: 21, width: 160, duration: 90, delay: -55, opacity: 0.07 },
+    { top: 40, width: 260, duration: 110, delay: -30, opacity: 0.06 },
+    { top: 62, width: 180, duration: 85, delay: -70, opacity: 0.07 },
+    { top: 83, width: 240, duration: 100, delay: -20, opacity: 0.08 }
+];
+
+// Seeded so the starfield looks the same on every load.
+function seededRandom(seed) {
+    let value = seed;
+    return () => {
+        value = (value * 16807) % 2147483647;
+        return (value - 1) / 2147483646;
+    };
+}
+
+function buildStars() {
+    const random = seededRandom(42);
+    return Array.from({ length: STAR_COUNT }, (_, index) => {
+        const size = (1 + random() * 2).toFixed(1);
+        const top = (random() * 100).toFixed(2);
+        const left = (random() * 100).toFixed(2);
+        const duration = (2 + random() * 4).toFixed(1);
+        const delay = (random() * -6).toFixed(1);
+        return {
+            id: `star-${index}`,
+            style: `top: ${top}%; left: ${left}%; width: ${size}px; height: ${size}px; animation-duration: ${duration}s; animation-delay: ${delay}s`
+        };
+    });
+}
+
+function buildClouds() {
+    return CLOUDS.map((cloud, index) => ({
+        id: `cloud-${index}`,
+        style: `top: ${cloud.top}%; width: ${cloud.width}px; opacity: ${cloud.opacity}; animation-duration: ${cloud.duration}s; animation-delay: ${cloud.delay}s`
+    }));
+}
+
 function formatNumber(value, decimals) {
     return value.toFixed(decimals);
 }
@@ -186,6 +228,8 @@ export default class Portfolio extends LightningElement {
     @api linkedinUrl = 'https://www.linkedin.com/in/sougato-ghosh-835638187/';
 
     profilePhoto = PROFILE_PHOTO;
+    stars = buildStars();
+    clouds = buildClouds();
     navItems = NAV_ITEMS;
     responsibilities = withDelay(RESPONSIBILITIES, 70);
     skills = withDelay(SKILLS, 90);
