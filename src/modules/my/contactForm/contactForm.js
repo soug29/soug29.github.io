@@ -98,6 +98,7 @@ export default class ContactForm extends LightningElement {
     widgetContainer;
     widgetId;
     widgetVisible = false;
+    awaitingToken = false;
     turnstileToken = '';
     tokenWaiters = [];
 
@@ -185,7 +186,13 @@ export default class ContactForm extends LightningElement {
     }
 
     get submitLabel() {
-        return this.isSubmitting ? 'Sending…' : 'Send message';
+        if (!this.isSubmitting) {
+            return 'Send message';
+        }
+        if (this.awaitingToken) {
+            return this.widgetVisible ? 'Tick the box above to send' : 'Verifying…';
+        }
+        return 'Sending…';
     }
 
     get turnstileClass() {
@@ -274,7 +281,9 @@ export default class ContactForm extends LightningElement {
         this.status = 'submitting';
         this.submitError = '';
         try {
+            this.awaitingToken = true;
             payload.turnstileToken = await this.waitForToken();
+            this.awaitingToken = false;
             await this.send(payload);
             // The success view replaces the form; a fresh widget mounts when the form comes back.
             this.removeWidget();
@@ -284,6 +293,7 @@ export default class ContactForm extends LightningElement {
             this.touched = {};
             this.status = 'success';
         } catch (error) {
+            this.awaitingToken = false;
             // Tokens are single-use, so fetch a new one for the retry.
             if (this.widgetId !== undefined) {
                 this.setToken('');
