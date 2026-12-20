@@ -1,0 +1,177 @@
+<template>
+    <div class="form-card">
+        <template lwc:if={isSuccess}>
+            <div class="success" role="status">
+                <div class="success-visual" aria-hidden="true">
+                    <template for:each={sparks} for:item="spark">
+                        <span key={spark.id} class="spark" style={spark.style}></span>
+                    </template>
+                    <svg class="check" viewBox="0 0 52 52">
+                        <circle class="check-circle" cx="26" cy="26" r="24"></circle>
+                        <path class="check-mark" d="M15 27 L22 34 L37 19"></path>
+                    </svg>
+                    <svg class="success-rocket" viewBox="0 0 60 120">
+                        <path d="M22 88 Q30 122 38 88 Z" fill="#f97316"></path>
+                        <path d="M18 62 L4 88 L18 84 Z" fill="#ec4899"></path>
+                        <path d="M42 62 L56 88 L42 84 Z" fill="#ec4899"></path>
+                        <path d="M30 4 C46 18 46 60 42 88 L18 88 C14 60 14 18 30 4 Z" fill="#f1f5ff"></path>
+                        <circle cx="30" cy="42" r="8" fill="#1b96ff" stroke="#0b1b44" stroke-width="3"></circle>
+                    </svg>
+                </div>
+                <h3 class="success-title">Message sent!</h3>
+                <p class="success-text">
+                    Thanks, {senderFirstName}. Your message is on its way,
+                    and I'll reply to <strong>{sentTo.email}</strong> soon.
+                </p>
+                <button class="ghost-btn" type="button" onclick={handleReset}>Send another message</button>
+            </div>
+        </template>
+        <template lwc:else>
+            <h3 class="form-title">Send me a message</h3>
+            <p class="form-sub">Fill this in and it lands straight in my inbox.</p>
+
+            <form class="form" novalidate onsubmit={handleSubmit}>
+                <fieldset class="fields" disabled={isSubmitting}>
+                    <div class="row">
+                        <div class={fieldState.name.cls}>
+                            <label class="field-box">
+                                <input
+                                    class="input"
+                                    type="text"
+                                    name="name"
+                                    placeholder=" "
+                                    autocomplete="name"
+                                    maxlength={nameMax}
+                                    value={values.name}
+                                    aria-invalid={fieldState.name.invalid}
+                                    aria-describedby="name-error"
+                                    data-field="name"
+                                    oninput={handleInput}
+                                    onblur={handleBlur}
+                                />
+                                <span class="label">Your name</span>
+                            </label>
+                            <div id="name-error" class="error">
+                                <template lwc:if={fieldState.name.error}>
+                                    <span class="error-text">
+                                        <my-icon icon-name="utility:warning" size="xx-small"></my-icon>{fieldState.name.error}
+                                    </span>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class={fieldState.email.cls}>
+                            <label class="field-box">
+                                <input
+                                    class="input"
+                                    type="email"
+                                    name="email"
+                                    placeholder=" "
+                                    autocomplete="email"
+                                    maxlength={emailMax}
+                                    value={values.email}
+                                    aria-invalid={fieldState.email.invalid}
+                                    aria-describedby="email-error"
+                                    data-field="email"
+                                    oninput={handleInput}
+                                    onblur={handleBlur}
+                                />
+                                <span class="label">Email address</span>
+                            </label>
+                            <div id="email-error" class="error">
+                                <template lwc:if={fieldState.email.error}>
+                                    <span class="error-text">
+                                        <my-icon icon-name="utility:warning" size="xx-small"></my-icon>{fieldState.email.error}
+                                    </span>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <fieldset class="reason" aria-describedby="reason-error">
+                        <legend class="group-label">What's it about?</legend>
+                        <div class="chips">
+                            <template for:each={reasonOptions} for:item="option">
+                                <label key={option.value} class={option.cls}>
+                                    <input
+                                        class="chip-input"
+                                        type="radio"
+                                        name="reason"
+                                        value={option.value}
+                                        checked={option.checked}
+                                        data-field="reason"
+                                        onchange={handleInput}
+                                    />
+                                    <span class="chip-dot"></span>{option.label}
+                                </label>
+                            </template>
+                        </div>
+                        <div id="reason-error" class="error">
+                            <template lwc:if={fieldState.reason.error}>
+                                <span class="error-text">
+                                    <my-icon icon-name="utility:warning" size="xx-small"></my-icon>{fieldState.reason.error}
+                                </span>
+                            </template>
+                        </div>
+                    </fieldset>
+
+                    <div class={fieldState.message.cls}>
+                        <label class="field-box">
+                            <textarea
+                                class="input textarea"
+                                name="message"
+                                placeholder=" "
+                                rows="5"
+                                maxlength={messageMax}
+                                value={values.message}
+                                aria-invalid={fieldState.message.invalid}
+                                aria-describedby="message-error"
+                                data-field="message"
+                                oninput={handleInput}
+                                onblur={handleBlur}
+                            ></textarea>
+                            <span class="label">Your message</span>
+                        </label>
+                        <div class="message-meta">
+                            <div id="message-error" class="error">
+                                <template lwc:if={fieldState.message.error}>
+                                    <span class="error-text">
+                                        <my-icon icon-name="utility:warning" size="xx-small"></my-icon>{fieldState.message.error}
+                                    </span>
+                                </template>
+                            </div>
+                            <span class={counterClass}>{messageLength} / {messageMax}</span>
+                        </div>
+                    </div>
+
+                    <div class="honeypot" aria-hidden="true">
+                        <label>
+                            Website
+                            <input type="text" name="website" tabindex="-1" autocomplete="off" data-field="website" oninput={handleInput} />
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class={turnstileClass} lwc:ref="turnstile" lwc:dom="manual"></div>
+
+                <template lwc:if={hasSubmitError}>
+                    <div class="alert" role="alert">
+                        <my-icon icon-name="utility:warning" size="x-small"></my-icon>
+                        <span>{submitError}</span>
+                    </div>
+                </template>
+
+                <button class={submitClass} type="submit" disabled={isSubmitting}>
+                    <template lwc:if={isSubmitting}>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </template>
+                    <template lwc:else>
+                        <my-icon class="submit-icon" icon-name="utility:send" size="x-small"></my-icon>
+                    </template>
+                    <span>{submitLabel}</span>
+                </button>
+                <p class="privacy">Your details are only used to reply to you.</p>
+            </form>
+        </template>
+    </div>
+</template>

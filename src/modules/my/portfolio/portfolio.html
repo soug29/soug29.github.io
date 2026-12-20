@@ -220,29 +220,35 @@
                 <p class="section-sub">
                     Whether it's adoption, org health, integrations or a tricky Apex question, I'm happy to help.
                 </p>
-                <div class="contact-list">
-                    <template lwc:if={hasEmail}>
-                        <a class="contact-item glass" href={emailHref}>
-                            <span class="icon-badge icon-badge-sm">
-                                <my-icon icon-name="utility:email" size="x-small"></my-icon>
-                            </span>
-                            <span class="contact-text">
-                                <span class="contact-label">Email</span>
-                                <span class="contact-value">{email}</span>
-                            </span>
-                        </a>
-                    </template>
-                    <template lwc:if={hasLinkedin}>
-                        <a class="contact-item glass" href={linkedinUrl} target="_blank" rel="noopener noreferrer">
-                            <span class="icon-badge icon-badge-sm">
-                                <my-icon icon-name="utility:link" size="x-small"></my-icon>
-                            </span>
-                            <span class="contact-text">
-                                <span class="contact-label">LinkedIn</span>
-                                <span class="contact-value">Connect with me</span>
-                            </span>
-                        </a>
-                    </template>
+                <div class="contact-layout">
+                    <my-contact-form class="contact-form" endpoint={contactEndpoint} turnstile-site-key={turnstileSiteKey}></my-contact-form>
+                    <div class="contact-direct">
+                        <p class="contact-direct-title">Or reach me directly</p>
+                        <div class="contact-list">
+                            <template lwc:if={hasEmail}>
+                                <a class="contact-item glass" href={emailHref}>
+                                    <span class="icon-badge icon-badge-sm">
+                                        <my-icon icon-name="utility:email" size="x-small"></my-icon>
+                                    </span>
+                                    <span class="contact-text">
+                                        <span class="contact-label">Email</span>
+                                        <span class="contact-value">{email}</span>
+                                    </span>
+                                </a>
+                            </template>
+                            <template lwc:if={hasLinkedin}>
+                                <a class="contact-item glass" href={linkedinUrl} target="_blank" rel="noopener noreferrer">
+                                    <span class="icon-badge icon-badge-sm">
+                                        <my-icon icon-name="utility:link" size="x-small"></my-icon>
+                                    </span>
+                                    <span class="contact-text">
+                                        <span class="contact-label">LinkedIn</span>
+                                        <span class="contact-value">Connect with me</span>
+                                    </span>
+                                </a>
+                            </template>
+                        </div>
+                    </div>
                 </div>
                 <div class="hero-actions">
                     <button class="btn btn-ghost" data-target="home" onclick={handleNavClick}>Back to top</button>

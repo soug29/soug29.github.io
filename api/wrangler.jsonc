@@ -1,0 +1,24 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "sougato-portfolio-api",
+    "main": "src/index.ts",
+    "compatibility_date": "2026-12-01",
+    "observability": {
+        "enabled": true
+    },
+    "vars": {
+        // Comma-separated. Local dev adds localhost via .dev.vars.
+        "ALLOWED_ORIGINS": "https://soug29.github.io",
+        // Must be the Resend account's own address until a sending domain is verified.
+        "NOTIFY_EMAIL": "sougato.ghosh99@gmail.com"
+    },
+    "d1_databases": [
+        {
+            "binding": "DB",
+            "database_name": "portfolio-db",
+            "database_id": "55e35d3c-7b4e-4c41-b3cc-cea8b2954565",
+            "migrations_dir": "migrations"
+        }
+    ]
+    // Secrets (set with `wrangler secret put`): IP_SALT, TURNSTILE_SECRET, RESEND_API_KEY
+}

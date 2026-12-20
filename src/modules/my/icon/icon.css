@@ -5,7 +5,7 @@
 
 .icon {
     fill: currentColor;
-    color: #fff;
+    color: var(--my-icon-color, #fff);
 }
 
 .icon-xx-small {

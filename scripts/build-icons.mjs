@@ -16,10 +16,12 @@ const ICONS = [
     'light_bulb',
     'link',
     'people',
+    'send',
     'settings',
     'strategy',
     'success',
-    'trending'
+    'trending',
+    'warning'
 ];
 
 const sourceDir = new URL('../node_modules/@salesforce-ux/design-system/assets/icons/utility/', import.meta.url);

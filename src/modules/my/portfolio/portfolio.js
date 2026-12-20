@@ -171,6 +171,14 @@ const BRIDGE_POINTS = [
     'I focus on adoption and outcomes, not just features.'
 ];
 
+// Contact API (api/ folder). Local preview talks to `npm run dev` there instead of production,
+// with Cloudflare's always-pass Turnstile test key since the real one only works on the live site.
+const IS_LOCAL = window.location.hostname === 'localhost';
+const CONTACT_ENDPOINT = IS_LOCAL
+    ? 'http://localhost:8787/api/contact'
+    : 'https://sougato-portfolio-api.sougato-portfolio-api.workers.dev/api/contact';
+const TURNSTILE_SITE_KEY = IS_LOCAL ? '1x00000000000000000000AA' : '0x4AAAAAAG5XAQlotNaguNJG';
+
 const STAR_COUNT = 220;
 
 // top/width/duration in %, px and seconds; negative delays start clouds mid-flight.
@@ -228,6 +236,8 @@ export default class Portfolio extends LightningElement {
     @api linkedinUrl = 'https://www.linkedin.com/in/sougato-ghosh-835638187/';
 
     profilePhoto = PROFILE_PHOTO;
+    contactEndpoint = CONTACT_ENDPOINT;
+    turnstileSiteKey = TURNSTILE_SITE_KEY;
     stars = buildStars();
     clouds = buildClouds();
     navItems = NAV_ITEMS;

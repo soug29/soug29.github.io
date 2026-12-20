@@ -1,0 +1,614 @@
+/* Colors come from the portfolio's --sgp-* custom properties, which inherit into this shadow tree. */
+:host {
+    display: block;
+    text-align: left;
+}
+
+/* The portfolio's global box-sizing doesn't reach into this shadow tree. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.form-card {
+    position: relative;
+    padding: 1.75rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1.25rem;
+    background: rgba(3, 11, 31, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 30px 60px -30px rgba(3, 11, 31, 0.9);
+}
+
+.form-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--sgp-gradient);
+    background-size: 200% auto;
+    animation: cf-shine 6s linear infinite;
+}
+
+.form-title {
+    margin: 0 0 0.25rem;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.form-sub {
+    margin: 0 0 1.5rem;
+    color: var(--sgp-muted);
+    font-size: 0.9rem;
+}
+
+.form,
+.fields {
+    display: grid;
+    gap: 1.1rem;
+}
+
+.fields {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+}
+
+/* ---------- Floating-label fields ---------- */
+.field-box {
+    position: relative;
+    display: block;
+}
+
+.input {
+    display: block;
+    width: 100%;
+    padding: 1.4rem 1rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.85rem;
+    outline: none;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    font: inherit;
+    font-size: 0.95rem;
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.textarea {
+    min-height: 150px;
+    padding-top: 1.7rem;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.input:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.input:focus {
+    border-color: var(--sgp-cyan);
+    background: rgba(34, 211, 238, 0.06);
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.15);
+}
+
+/* Keep browser autofill on-theme instead of a white/yellow box. */
+.input:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px #0b1736 inset;
+    caret-color: #fff;
+}
+
+.label {
+    position: absolute;
+    top: 0.95rem;
+    left: 1rem;
+    color: var(--sgp-muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+    transform-origin: left top;
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.input:focus + .label,
+.input:not(:placeholder-shown) + .label {
+    color: var(--sgp-cyan);
+    transform: translateY(-0.55rem) scale(0.78);
+}
+
+.field-invalid .input {
+    border-color: rgba(236, 72, 153, 0.7);
+}
+
+.field-invalid .input:focus {
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.18);
+}
+
+.field-invalid .label,
+.field-invalid .input:focus + .label,
+.field-invalid .input:not(:placeholder-shown) + .label {
+    color: #f9a8d4;
+}
+
+.error-text {
+    --my-icon-color: #f9a8d4;
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    margin: 0.45rem 0 0 0.2rem;
+    color: #f9a8d4;
+    font-size: 0.8rem;
+    animation: cf-slide-in 0.25s ease;
+}
+
+.message-meta {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.counter {
+    flex-shrink: 0;
+    margin: 0.45rem 0.2rem 0 auto;
+    color: rgba(159, 179, 209, 0.75);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s ease;
+}
+
+.counter-warn {
+    color: #f9a8d4;
+}
+
+/* ---------- Reason chips ---------- */
+.reason {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.group-label {
+    margin-bottom: 0.6rem;
+    padding: 0;
+    color: var(--sgp-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.chip {
+    position: relative;
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--sgp-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.chip:hover {
+    border-color: rgba(34, 211, 238, 0.5);
+    transform: translateY(-2px);
+}
+
+.chip:has(.chip-input:focus-visible) {
+    outline: 2px solid var(--sgp-cyan);
+    outline-offset: 2px;
+}
+
+.chip-selected {
+    border-color: transparent;
+    background: linear-gradient(90deg, var(--sgp-blue), var(--sgp-violet));
+    color: #fff;
+    box-shadow: 0 8px 20px -8px rgba(139, 92, 246, 0.8);
+}
+
+/* The real radio stays clickable and focusable, just invisible. */
+.chip-input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.45;
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.chip-selected .chip-dot {
+    opacity: 1;
+    transform: scale(1.4);
+    box-shadow: 0 0 8px #fff;
+}
+
+.fields:disabled .chip,
+.fields:disabled .input {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Off-screen rather than display:none, which some bots detect and skip. */
+.honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* ---------- Submit ---------- */
+/* Turnstile stays invisible unless it needs a click; out of the grid flow it leaves no gap meanwhile. */
+.turnstile {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.turnstile-visible {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    animation: cf-slide-in 0.3s ease both;
+}
+
+.alert {
+    --my-icon-color: #f9a8d4;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(236, 72, 153, 0.45);
+    border-radius: 0.85rem;
+    background: rgba(236, 72, 153, 0.1);
+    color: #fbcfe8;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    animation: cf-slide-in 0.3s ease;
+}
+
+.submit {
+    position: relative;
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0.95rem 1.5rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--sgp-blue), var(--sgp-violet), var(--sgp-pink));
+    background-size: 200% auto;
+    box-shadow: 0 14px 34px -12px rgba(27, 150, 255, 0.75);
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-position 0.6s ease;
+}
+
+.submit:hover:not(:disabled) {
+    background-position: right center;
+    box-shadow: 0 18px 40px -12px rgba(236, 72, 153, 0.7);
+    transform: translateY(-3px);
+}
+
+.submit:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.submit:disabled {
+    cursor: progress;
+}
+
+.submit-icon {
+    transition: transform 0.3s ease;
+}
+
+.submit:hover .submit-icon {
+    transform: translateX(4px) rotate(-12deg);
+}
+
+/* Light sweep across the button while sending. */
+.submit-loading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    animation: cf-sweep 1.2s ease-in-out infinite;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: cf-spin 0.8s linear infinite;
+}
+
+.privacy {
+    margin: -0.35rem 0 0;
+    color: rgba(159, 179, 209, 0.75);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+/* ---------- Success ---------- */
+.success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 0.5rem;
+    text-align: center;
+    animation: cf-pop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1.2);
+}
+
+.success-visual {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 1.5rem;
+}
+
+.success-visual::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.35), transparent 70%);
+    animation: cf-pulse 2.4s ease-in-out infinite;
+}
+
+.check {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.check-circle {
+    stroke: var(--sgp-cyan);
+    stroke-width: 2.5;
+    stroke-dasharray: 151;
+    stroke-dashoffset: 151;
+    animation: cf-draw 0.6s ease-out forwards;
+}
+
+.check-mark {
+    stroke: #fff;
+    stroke-width: 3.5;
+    stroke-dasharray: 32;
+    stroke-dashoffset: 32;
+    animation: cf-draw 0.35s ease-out 0.5s forwards;
+}
+
+.spark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--sgp-pink);
+    box-shadow: 0 0 10px var(--sgp-pink);
+    opacity: 0;
+    animation: cf-burst 0.9s ease-out 0.45s forwards;
+}
+
+.spark:nth-child(even) {
+    background: var(--sgp-cyan);
+    box-shadow: 0 0 10px var(--sgp-cyan);
+}
+
+.success-rocket {
+    position: absolute;
+    bottom: -6px;
+    left: calc(100% + 4px);
+    width: 22px;
+    opacity: 0;
+    animation: cf-launch 1.8s ease-in 0.3s forwards;
+}
+
+.success-title {
+    margin: 0 0 0.5rem;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.success-text {
+    max-width: 360px;
+    margin: 0 0 1.75rem;
+    color: var(--sgp-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.success-text strong {
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
+.ghost-btn {
+    padding: 0.7rem 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--sgp-text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.ghost-btn:hover,
+.ghost-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes cf-shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes cf-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes cf-sweep {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes cf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes cf-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+}
+
+@keyframes cf-pulse {
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(0.92);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes cf-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes cf-burst {
+    0% {
+        opacity: 1;
+        transform: rotate(var(--cf-angle)) translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(var(--cf-angle)) translateY(-70px) scale(0.3);
+    }
+}
+
+@keyframes cf-launch {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(20deg);
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(90px, -260px) rotate(20deg);
+    }
+}
+
+/* ---------- Responsive & accessibility ---------- */
+@media (max-width: 640px) {
+    .form-card {
+        padding: 1.25rem;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .check-circle,
+    .check-mark {
+        stroke-dashoffset: 0;
+    }
+
+    .spark,
+    .success-rocket {
+        display: none;
+    }
+}
